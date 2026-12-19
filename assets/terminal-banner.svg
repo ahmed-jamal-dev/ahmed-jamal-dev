@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="ahmed-jamal-dev terminal session">
+  <defs>
+    <!-- OLED true black background -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <!-- Terminal green accent -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+
+    <!-- Dim accent for secondary text -->
+    <linearGradient id="mutedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+
+    <!-- Syntax highlighting colors -->
+    <linearGradient id="keywordGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C678DD"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <linearGradient id="stringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#98C379"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <linearGradient id="functionGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#61AFEF"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+
+    <linearGradient id="commentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5C6370"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+
+    <linearGradient id="numberGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D19A66"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <!-- Window chrome gradient -->
+    <linearGradient id="chromeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+
+    <!-- Tab gradient -->
+    <linearGradient id="tabActiveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1C2128"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+
+    <linearGradient id="tabInactiveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#010409"/>
+    </linearGradient>
+
+    <!-- Cursor blink animation -->
+    <style>
+      @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+      .cursor { animation: blink 1s steps(1) infinite; }
+    </style>
+
+    <!-- Scanlines overlay -->
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#000000" stroke-width="1" opacity="0.08"/>
+    </pattern>
+
+    <!-- Grid pattern -->
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#161B22" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="320" fill="url(#bgGradient)"/>
+  <rect width="1280" height="320" fill="url(#gridPattern)"/>
+  <rect width="1280" height="320" fill="url(#scanlines)"/>
+
+  <!-- Window Chrome -->
+  <rect x="40" y="20" width="1200" height="280" rx="0" fill="url(#chromeGradient)" stroke="#21262D" stroke-width="1"/>
+
+  <!-- Title Bar -->
+  <rect x="40" y="20" width="1200" height="36" fill="url(#chromeGradient)" stroke="#21262D" stroke-width="1" stroke-bottom="1"/>
+
+  <!-- Traffic Lights (macOS style) -->
+  <circle cx="60" cy="38" r="6" fill="#FF5F57" stroke="#CC4440" stroke-width="0.5"/>
+  <circle cx="76" cy="38" r="6" fill="#FFBD2E" stroke="#CC9920" stroke-width="0.5"/>
+  <circle cx="92" cy="38" r="6" fill="#28CA42" stroke="#1FA336" stroke-width="0.5"/>
+
+  <!-- Tab Bar -->
+  <rect x="40" y="56" width="1200" height="32" fill="#0D1117" stroke="#21262D" stroke-width="1" stroke-top="0"/>
+
+  <!-- Active Tab -->
+  <rect x="40" y="56" width="180" height="33" fill="url(#tabActiveGradient)" stroke="#21262D" stroke-width="1" stroke-bottom="none"/>
+  <text x="130" y="78" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="500" fill="#E6EDF3">profile.md</text>
+  <!-- Tab accent line -->
+  <line x1="40" y1="56" x2="220" y2="56" stroke="url(#accentGradient)" stroke-width="2"/>
+
+  <!-- Inactive Tabs -->
+  <rect x="220" y="56" width="140" height="32" fill="url(#tabInactiveGradient)" stroke="#21262D" stroke-width="1"/>
+  <text x="290" y="78" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="400" fill="#7D8590">projects/</text>
+
+  <rect x="360" y="56" width="120" height="32" fill="url(#tabInactiveGradient)" stroke="#21262D" stroke-width="1"/>
+  <text x="420" y="78" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="400" fill="#7D8590">stack.json</text>
+
+  <rect x="480" y="56" width="140" height="32" fill="url(#tabInactiveGradient)" stroke="#21262D" stroke-width="1"/>
+  <text x="550" y="78" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11" font-weight="400" fill="#7D8590">contacts.json</text>
+
+  <!-- Editor Area -->
+  <rect x="40" y="88" width="1200" height="212" fill="#000000" stroke="#21262D" stroke-width="1" stroke-top="0"/>
+
+  <!-- Line Numbers Gutter -->
+  <rect x="40" y="88" width="60" height="212" fill="#000000" stroke="#21262D" stroke-width="0.5" stroke-right="0.5"/>
+
+  <!-- Line Numbers -->
+  <g font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="400" fill="#484F58" text-anchor="end">
+    <text x="95" y="116">1</text>
+    <text x="95" y="134">2</text>
+    <text x="95" y="152">3</text>
+    <text x="95" y="170">4</text>
+    <text x="95" y="188">5</text>
+    <text x="95" y="206">6</text>
+    <text x="95" y="224">7</text>
+    <text x="95" y="242">8</text>
+    <text x="95" y="260">9</text>
+  </g>
+
+  <!-- Code Content -->
+  <g font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13" font-weight="400" fill="#E6EDF3">
+    <!-- Line 1: Shebang/Comment -->
+    <text x="110" y="116">
+      <tspan fill="url(#commentGradient)"># ahmed-jamal-dev</tspan>
+    </text>
+
+    <!-- Line 2: whoami -->
+    <text x="110" y="134">
+      <tspan fill="url(#keywordGradient)">$ </tspan>
+      <tspan fill="url(#functionGradient)">whoami</tspan>
+    </text>
+
+    <!-- Line 3: output -->
+    <text x="110" y="152">
+      <tspan fill="url(#stringGradient)">ahmed-jamal-dev</tspan>
+    </text>
+
+    <!-- Line 4: role -->
+    <text x="110" y="170">
+      <tspan fill="url(#keywordGradient)">$ </tspan>
+      <tspan fill="url(#functionGradient)">echo</tspan>
+      <tspan fill="url(#commentGradient)"> $ROLE</tspan>
+    </text>
+
+    <!-- Line 5: role output -->
+    <text x="110" y="188">
+      <tspan fill="url(#stringGradient)">Full-Stack Developer · AI &amp; Systems Engineer</tspan>
+    </text>
+
+    <!-- Line 6: focus areas -->
+    <text x="110" y="206">
+      <tspan fill="url(#keywordGradient)">$ </tspan>
+      <tspan fill="url(#functionGradient)">cat</tspan>
+      <tspan fill="url(#commentGradient)"> focus_areas.txt</tspan>
+    </text>
+
+    <!-- Line 7: focus output line 1 -->
+    <text x="110" y="224">
+      <tspan fill="url(#keywordGradient)">AI/ML Integration     </tspan>
+      <tspan fill="url(#commentGradient)">→</tspan>
+      <tspan fill="url(#mutedGradient)"> Python, FastAPI, n8n, Qdrant, Gemini API</tspan>
+    </text>
+
+    <!-- Line 8: focus output line 2 -->
+    <text x="110" y="242">
+      <tspan fill="url(#keywordGradient)">Backend &amp; Systems   </tspan>
+      <tspan fill="url(#commentGradient)">→</tspan>
+      <tspan fill="url(#mutedGradient)"> C#/.NET 10, TypeScript, Node.js, Docker</tspan>
+    </text>
+
+    <!-- Line 9: focus output line 3 -->
+    <text x="110" y="260">
+      <tspan fill="url(#keywordGradient)">Data &amp; Infra       </tspan>
+      <tspan fill="url(#commentGradient)">→</tspan>
+      <tspan fill="url(#mutedGradient)"> PostgreSQL, Redis, Vector DBs, Docker Compose</tspan>
+    </text>
+
+    <!-- Line 10: focus output line 4 -->
+    <text x="110" y="278">
+      <tspan fill="url(#keywordGradient)">Frontend &amp; DX        </tspan>
+      <tspan fill="url(#commentGradient)">→</tspan>
+      <tspan fill="url(#mutedGradient)"> React, Vanilla JS, HTML/CSS, Design Systems</tspan>
+    </text>
+  </g>
+
+  <!-- Status Bar -->
+  <rect x="40" y="296" width="1200" height="24" fill="#161B22" stroke="#21262D" stroke-width="1" stroke-top="1"/>
+  <text x="60" y="313" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="400" fill="#7D8590">
+    UTF-8
+  </text>
+  <text x="140" y="313" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="400" fill="#7D8590">
+    LF
+  </text>
+  <text x="190" y="313" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="400" fill="#7D8590">
+    JetBrains Mono
+  </text>
+  <text x="1190" y="313" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10" font-weight="400" fill="#7D8590">
+    Ln 10, Col 1
+  </text>
+
+  <!-- Reduced motion support -->
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; opacity: 1; }
+    }
+  </style>
+</svg>
