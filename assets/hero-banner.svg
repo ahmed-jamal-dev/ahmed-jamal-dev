@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Ahmed Jamal - Full-Stack Developer · AI &amp; Systems Engineer">
+  <defs>
+    <!-- Deep navy/charcoal gradient background -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0F1A"/>
+      <stop offset="50%" stop-color="#0D1426"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </linearGradient>
+
+    <!-- Emerald/cyan accent gradient -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <!-- Subtle glow for text -->
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft glow for accent elements -->
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Grid pattern for subtle texture -->
+    <pattern id="gridPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.4"/>
+    </pattern>
+
+    <!-- Animated gradient for the code bracket -->
+    <linearGradient id="bracketGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981">
+        <animate attributeName="stop-color" values="#10B981;#06B6D4;#10B981" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#06B6D4">
+        <animate attributeName="stop-color" values="#06B6D4;#10B981;#06B6D4" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <!-- Cursor blink animation -->
+    <style>
+      @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+      .cursor { animation: blink 1s infinite; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      .float { animation: float 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="320" fill="url(#bgGradient)"/>
+  <rect width="1280" height="320" fill="url(#gridPattern)"/>
+
+  <!-- Subtle radial glow accents -->
+  <ellipse cx="150" cy="160" rx="200" ry="150" fill="#10B981" opacity="0.03" filter="url(#softGlow)"/>
+  <ellipse cx="1130" cy="160" rx="200" ry="150" fill="#06B6D4" opacity="0.03" filter="url(#softGlow)"/>
+
+  <!-- Top accent line -->
+  <line x1="0" y1="0" x2="1280" y2="0" stroke="url(#accentGradient)" stroke-width="2" opacity="0.6"/>
+
+  <!-- Left decorative code bracket -->
+  <g class="float" transform="translate(80, 80)">
+    <text x="0" y="0" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="24" font-weight="500" fill="url(#bracketGradient)" filter="url(#textGlow)">
+      <tspan>{</tspan>
+    </text>
+    <text x="0" y="40" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="24" font-weight="500" fill="url(#bracketGradient)" filter="url(#textGlow)">
+      <tspan>}</tspan>
+    </text>
+  </g>
+
+  <!-- Right decorative code bracket -->
+  <g class="float" style="animation-delay: 1.5s;" transform="translate(1160, 80)">
+    <text x="0" y="0" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="24" font-weight="500" fill="url(#bracketGradient)" filter="url(#textGlow)">
+      <tspan>{</tspan>
+    </text>
+    <text x="0" y="40" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="24" font-weight="500" fill="url(#bracketGradient)" filter="url(#textGlow)">
+      <tspan>}</tspan>
+    </text>
+  </g>
+
+  <!-- Main title -->
+  <g transform="translate(640, 110)">
+    <text x="0" y="0" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="42" font-weight="600" fill="#F8FAFC" letter-spacing="-0.5px">
+      Ahmed Jamal
+    </text>
+  </g>
+
+  <!-- Subtitle / Role -->
+  <g transform="translate(640, 165)">
+    <text x="0" y="0" text-anchor="middle" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="400" fill="#94A3B8" letter-spacing="0.3px">
+      Full-Stack Developer · AI &amp; Systems Engineer
+    </text>
+  </g>
+
+  <!-- Animated typing tagline -->
+  <g transform="translate(640, 210)">
+    <text x="0" y="0" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="14" font-weight="400" fill="#10B981" letter-spacing="0.5px">
+      <tspan class="typed-text">Building intelligent systems...</tspan>
+      <tspan class="cursor">|</tspan>
+    </text>
+  </g>
+
+  <!-- Tech pills / badges -->
+  <g transform="translate(640, 255)">
+    <g class="tech-pill" transform="translate(-200, 0)">
+      <rect x="0" y="0" width="110" height="32" rx="16" fill="#1B2336" stroke="#272F42" stroke-width="1"/>
+      <text x="55" y="21" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="500" fill="#10B981">C# / .NET</text>
+    </g>
+    <g class="tech-pill" transform="translate(-80, 0)">
+      <rect x="0" y="0" width="100" height="32" rx="16" fill="#1B2336" stroke="#272F42" stroke-width="1"/>
+      <text x="50" y="21" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="500" fill="#06B6D4">TypeScript</text>
+    </g>
+    <g class="tech-pill" transform="translate(30, 0)">
+      <rect x="0" y="0" width="85" height="32" rx="16" fill="#1B2336" stroke="#272F42" stroke-width="1"/>
+      <text x="42.5" y="21" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="500" fill="#10B981">Python</text>
+    </g>
+    <g class="tech-pill" transform="translate(125, 0)">
+      <rect x="0" y="0" width="105" height="32" rx="16" fill="#1B2336" stroke="#272F42" stroke-width="1"/>
+      <text x="52.5" y="21" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="500" fill="#06B6D4">AI / RAG</text>
+    </g>
+    <g class="tech-pill" transform="translate(240, 0)">
+      <rect x="0" y="0" width="95" height="32" rx="16" fill="#1B2336" stroke="#272F42" stroke-width="1"/>
+      <text x="47.5" y="21" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="500" fill="#10B981">Docker</text>
+    </g>
+  </g>
+
+  <!-- Bottom accent line -->
+  <line x1="0" y1="320" x2="1280" y2="320" stroke="url(#accentGradient)" stroke-width="2" opacity="0.6"/>
+
+  <!-- Reduced motion support -->
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .float, .cursor, [style*="animation"] {
+        animation: none !important;
+      }
+      .cursor { opacity: 1; }
+    }
+  </style>
+</svg>

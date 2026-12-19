@@ -1,0 +1,60 @@
+name: Generate Contribution Snake
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC on default branch
+    - cron: '0 3 * * *'
+  workflow_dispatch:  # Allow manual trigger
+  push:
+    branches: [main, master]  # Also regenerate on pushes to main branches
+
+permissions:
+  contents: write
+
+jobs:
+  generate-snake:
+    name: Generate Snake Animation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0  # Full history needed for contribution graph
+
+      - name: Generate GitHub Contribution Grid Snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ahmed-jamal-dev
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+          # Custom colors matching our design system (deep navy → emerald → cyan)
+          colors: |
+            #0A0F1A
+            #1E293B
+            #10B981
+            #06B6D4
+            #22C55E
+
+      - name: Verify output exists
+        run: |
+          ls -la dist/
+          test -f dist/github-contribution-grid-snake.svg && echo "✅ Snake SVG generated" || (echo "❌ Snake SVG not found" && exit 1)
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A dist/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update contribution snake animation [skip ci]"
+            git push
+            echo "✅ Changes pushed"
+          else
+            echo "ℹ️ No changes to commit"
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
